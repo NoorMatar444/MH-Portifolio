@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project image prep — MH Portfolio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <header class="editor-header">
+    <div class="editor-header-inner">
+      <p class="editor-mark">MH</p>
+      <div>
+        <h1>Project image prep</h1>
+        <p class="editor-subtitle">Crop to 3:2, download, then save into <code>images/projects/</code></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="editor-main">
+    <section class="editor-panel editor-panel-controls" aria-label="Upload and crop controls">
+      <div class="control-group">
+        <label class="control-label" for="file-input">Choose photo</label>
+        <input type="file" id="file-input" accept="image/*" />
+        <label class="file-button" for="file-input">Browse files</label>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="project-select">Portfolio project</label>
+        <select id="project-select" class="project-select">
+          <option value="england-germany">England &amp; Germany</option>
+          <option value="china-rigs">China — rig inspection</option>
+          <option value="malaysia-jackup">Malaysia — jack-up rig</option>
+          <option value="oman-hiring">Oman — hiring campaign</option>
+        </select>
+        <input type="hidden" id="file-name" value="england-germany" />
+        <p class="control-hint">Pick which project card on <a href="home.html">home.html</a> gets this photo.</p>
+      </div>
+
+      <div class="control-group editor-options is-hidden" id="editor-options">
+        <p class="control-label">Adjust</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="rotate-left">Rotate −90°</button>
+          <button type="button" class="btn btn-secondary" id="rotate-right">Rotate +90°</button>
+          <button type="button" class="btn btn-secondary" id="reset-crop">Reset</button>
+        </div>
+      </div>
+
+      <div class="control-group editor-actions is-hidden" id="editor-actions">
+        <button type="button" class="btn btn-primary" id="download-btn">Apply to home.html &amp; download</button>
+        <p class="control-hint">Saves to your portfolio preview · also downloads JPG · 1200 × 800 px</p>
+        <p class="apply-status is-hidden" id="apply-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="editor-panel editor-panel-stage" aria-label="Crop preview">
+      <div class="stage-empty" id="stage-empty">
+        <p>Select a photo to start cropping.</p>
+      </div>
+      <div class="image-container is-hidden" id="image-container">
+        <img id="image" alt="Photo to crop" />
+      </div>
+    </section>
+
+    <section class="editor-panel editor-panel-preview" aria-label="Output preview">
+      <p class="control-label">Preview</p>
+      <div class="preview-frame">
+        <img id="preview-image" class="preview-image is-hidden" alt="Cropped preview" />
+        <p class="preview-placeholder" id="preview-placeholder">Cropped result appears here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="editor-footer">
+    <p>Local tool only — not linked from the public portfolio.</p>
+    <a href="home.html">← Back to portfolio</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
